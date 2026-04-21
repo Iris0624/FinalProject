@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Digital Bulletin Board</title>
+    <script src="https://unpkg.com/draggabilly@3/dist/draggabilly.pkgd.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body id="bulletin-page">
+    <nav class="sidebar">
+        <div id="clock">00:00:00 AM</div>
+        <a href="index.html"><img src="smiski.png" alt="Home"></a>
+        <a href="about.html"><img src="strawberrysonny.png" alt="Skincare"></a>
+        <a href="digibulletin.html"><img src="HironoFox.png" alt="Digital Bulletin"></a>
+    </nav>
+
+    <main class="content">
+        <h1>✦ decorate my board ✦</h1>
+
+        <div id="board">
+            <div class="draggable"><img src="strawberrysonny.png" width="60"></div>
+            <div class="draggable"><img src="calendar.jpg" width="50"></div>
+            <div class="draggable"><img src="button.png" width="100"></div>
+            <div class="draggable"><img src="heartpaper.png" width="40"></div>
+            <div class="draggable"><img src="tack.png" width="5"></div>
+            
+            <div class="draggable" style="top: 200px; left: 300px;">
+                <p class="post-it">Don't forget the gym! 👟</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="bulletin-script.js"></script>
+</body>
+</html>

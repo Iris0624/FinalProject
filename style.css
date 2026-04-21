@@ -1,0 +1,343 @@
+/* ==========================================
+   1. SHARED STYLES (Applies to both pages)
+   ========================================== */
+html, body {
+    cursor: url('cursor.cur'), auto;
+}
+
+a, 
+button, 
+.draggable, 
+.draggable img, 
+input {
+    cursor: url('cursor.cur'), auto !important;
+}
+
+
+body {
+    background-color: #fdfcf0;
+    background-image: url('grid-pattern.png');
+    color: #5a4a75;
+    font-family: "Courier New", Courier, monospace;
+    margin: 0;
+}
+
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background-color: #D0F0C0 !important;
+    border-right: 3px solid #B0E2FF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 10px 20px 0;
+    z-index: 100;
+    overflow-y: auto;    /* Adds a scrollbar if content is too tall */
+    overflow-x: hidden;  /* Prevents side-to-side wiggling */
+}
+.sidebar a img {
+    width: 120px;       /* This sets a nice, consistent size */
+    height: auto;       /* Keeps the proportions from looking squished */
+    display: block;
+    margin: 10px auto;  /* Adds space between the icons and keeps them centered */
+    transition: transform 0.2s; /* Optional: makes them feel interactive */
+}
+
+.sidebar a img:hover {
+    transform: scale(1.1); /* Optional: makes them pop slightly when you hover */
+}
+
+/* Custom Scrollbar for the Sidebar */
+.sidebar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: #D0F0C0; 
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #B0E2FF; /* Pastel Blue scroll handle */
+    border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: #5a4a75; /* Darker purple when you hover */
+}
+
+.profile-box {
+    text-align: center;
+    width: 100%;
+    /* 2. Shrink bottom margin to pull the clock up */
+    margin-bottom: 5px; 
+}
+.content {
+    margin-left: 220px !important; 
+    width: calc(100% - 220px);
+    padding: 60px 20px; 
+    box-sizing: border-box;
+    position: relative;
+}
+
+h1 {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin: 0 0 20px 0;
+    color: #B0E2FF;
+    text-shadow: 2px 2px #E6E6FA, 4px 4px #D0F0C0;
+}
+
+/* Sidebar Components */
+.avatar {
+     width: 80px; 
+     height: 80px; 
+     object-fit: cover; 
+     border: 3px solid #E6E6FA; 
+     margin: 0 auto 10px auto; 
+     display: block;
+     }
+
+#clock {
+    width: 160px;
+    margin: 10px auto;
+    text-align: center;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #5a4a75;
+    background: #FFFACD; /* Lemon chiffon / Post-it yellow */
+    border: 2px dashed #B0E2FF;
+    padding: 8px 5px;
+    box-sizing: border-box;
+    border-radius: 5px;
+}
+.nav-links { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    gap: 8px;
+    width:100%;
+     margin-top: 5px;
+     }
+.nav-links img {
+     width: 150px; 
+     height: auto; 
+     display: block; 
+    }
+
+.nav-links {
+    gap: 7px; /* Changed from 20px or 15px to save space */
+}
+/* ==========================================
+   2. HOMEPAGE SPECIFIC
+   ========================================== */
+section {
+    background: rgba(255, 255, 255, 0.6);
+    border: 2px solid #E6E6FA;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(5px);
+    max-width: 800px; /* Keeps text boxes from getting too wide */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.bubble-btn {
+    background: #B0E2FF;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-family: inherit;
+    cursor: pointer;
+    color: white;
+}
+.bubble-btn:hover {
+    background: #5a4a75;
+}
+
+/* The container that holds both boxes */
+.widget-row {
+    display: flex;
+    justify-content: center; /* Centers them on the page */
+    gap: 20px;               /* Space between the two boxes */
+    margin: 20px 0;
+}
+
+/* Styles for both small boxes */
+.mini-box {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px dashed #B0E2FF;
+    border-radius: 15px;
+    padding: 15px;
+    width: 150px;            /* Forces them to stay small */
+    text-align: center;
+    box-shadow: 2px 2px 0px #D0F0C0; /* Matcha shadow */
+}
+
+.mini-box h3 {
+    font-size: 0.8rem;
+    margin-bottom: 8px;
+    text-transform: lowercase;
+    color: #5a4a75;
+}
+
+.mini-box .bubble-btn {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    width: 100%;
+}
+
+/* Social Icon Styling */
+.social-icons {
+    display: flex;
+    justify-content: center;
+    font-size: 1.2rem;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.social-icons img {
+    width: 30px;              /* This is the magic number! */
+    height: 30px;
+    object-fit: cover;        /* Keeps them from looking stretched */
+    border-radius: 5px;       /* Optional: makes them look like little tiles */
+}
+
+.social-icons a {
+    text-decoration: none;
+    transition: transform 0.2s;
+}
+
+.social-icons a:hover {
+    transform: scale(1.2);
+}
+
+
+
+
+/* ==========================================
+   3. BULLETIN BOARD SPECIFIC 
+   (Only works when body has id="bulletin-page")
+   ========================================== */
+#bulletin-page .content {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centers the board itself */
+}
+
+#board {
+    width: 90%;
+    max-width: 800px;
+    height: 600px;
+    background-image: url('corkboard.png');
+    background-size: cover;
+    box-shadow: 10px 10px 20px rgba(0,0,0,0.2);
+    position: relative;
+    overflow: hidden;
+    z-index: 1; /* Background layer */
+}
+
+.draggable {
+     position: absolute !important;
+      cursor: grab; 
+      z-index: 999 !important; 
+      touch-action: none;
+    }
+.draggable:active { 
+    cursor: grabbing; 
+}
+
+.draggable img {
+    pointer-events: none;         /* Makes the image 'invisible' to clicks so the div gets the drag */
+    -webkit-user-drag: none;      /* Prevents the browser from trying to 'copy' the image when you pull it */
+    width: 120px;       /* Increase this number until they look right! */
+    height: auto;        /* Keeps the proportions perfect */
+    display: block;
+    filter: drop-shadow(3px 3px 5px rgba(0,0,0,0.3));
+}
+
+.post-it { 
+    background: #FFFACD; padding: 10px; box-shadow: 2px 2px 5px rgba(0,0,0,0.2); transform: rotate(-2deg); 
+}
+
+
+/* Layout for the About Page */
+.about-container {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    margin-top: 20px;
+}
+
+.bio-sidebar {
+    flex: 1;
+    background: #FFFACD; /* Lemon Chiffon / Post-it color */
+    border: 2px dashed #B0E2FF;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.bio-img {
+    width: 100%;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+}
+
+.id-card p {
+    font-size: 0.85rem;
+    margin: 5px 0;
+    text-align: left;
+    color: #555;
+}
+
+.bio-main {
+    flex: 2;
+}
+
+.bio-box {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid #D0F0C0;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    box-shadow: 4px 4px 0px #D0F0C0; /* Matcha shadow */
+}
+
+.bio-box h2 {
+    font-size: 1.2rem;
+    color: #5a4a75;
+    margin-top: 0;
+    border-bottom: 1px solid #B0E2FF;
+}
+
+/* ==========================================
+   4. CURSOR TRAIL (Star Effect)
+   ========================================== */
+.cursor-star {
+    position: absolute;
+    pointer-events: none; /* Prevents stars from blocking clicks */
+    z-index: 10000;       /* Ensures stars stay on top of everything */
+    user-select: none;
+    animation: fadeAndFloat 1s linear forwards;
+    color: #FFFACD;       /* Matches your Post-it yellow */
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+}
+
+@keyframes fadeAndFloat {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        /* Stars float up 50px and shrink as they disappear */
+        transform: translate(0, -50px) scale(0.5);
+    }
+}
